@@ -19,7 +19,7 @@ void getBoxFaceAndUV(vec3 hitPoint, vec3 boxMin, vec3 boxMax, vec3 normal, out i
     else                      { face = 5; uv = vec2(local.x, local.y);       } // NegZ (D)
 }
 
-// Вычисление нормали в точке попадания в конкретный AABB
+// Нормаль в точке попадания
 vec3 getBoxNormal(vec3 hitPoint, vec3 boxMin, vec3 boxMax) {
     vec3 center = (boxMin + boxMax) * 0.5;
     vec3 halfSize = (boxMax - boxMin) * 0.5;
@@ -46,12 +46,12 @@ HitInfo raycastVoxel(vec3 rayOrigin, vec3 rayDir) {
     vec3 gridMax = vec3(u_gridSize);
     vec2 worldBounds = intersectAABB(rayOrigin, rayDir, vec3(0.0), gridMax);
 
-    // Луч вообще не пересекает рабочую область
+    // Луч где-то не там
     if (worldBounds.x > worldBounds.y || worldBounds.y < 0.0) {
         return res;
     }
 
-    // Если камера снаружи коробки — прыгаем сразу на границу входа
+    // Камера санаружи рабочей области
     float tOffset = max(worldBounds.x + 1e-4, 0.0);
     vec3 startPos = rayOrigin + rayDir * tOffset;
     startPos = clamp(startPos, vec3(1e-4), gridMax - vec3(1e-4));
@@ -72,7 +72,7 @@ HitInfo raycastVoxel(vec3 rayOrigin, vec3 rayDir) {
             int id = clamp(int(v.id), 0, 15);
             int st = clamp(int(v.state), 0, 63);
 
-            // 1. Читаем (startIndex, boxCount) за O(1) из текстуры lookup
+            // ЗАГРУЗКА ТЕКСТУРОК
             vec4 lookup = texelFetch(u_shapeLookupTex, ivec2(st, id), 0);
             int startBox = int(round(lookup.x));
             int boxCount = int(round(lookup.y));
@@ -82,7 +82,7 @@ HitInfo raycastVoxel(vec3 rayOrigin, vec3 rayDir) {
             bool hitSubBox = false;
             vec3 voxelBase = vec3(mapPos);
 
-            // 2. Проверяем все AABB данного состояния (1 для куба, 1..7 для провода, 3 для рычага)
+            // ПРОВЕРКА ПО ВСЕМ КУСКАМ БЛОКА
             vec2 bestUV = vec2(0.0);
             int bestBoxIdx = 0;
             int bestFace = 0;
@@ -100,7 +100,7 @@ HitInfo raycastVoxel(vec3 rayOrigin, vec3 rayDir) {
                 
 
                 vec2 tBox = intersectAABB(rayOrigin, rayDir, bMin, bMax);
-                if (tBox.x <= tBox.y && tBox.y > 0.0) {
+                if (tBox.x <= tBox.y && tBox.y > 0.0) { //глинистая глина 1
                     float tHit = max(tBox.x, 0.0);
                     if (tHit < bestT) {
                         bestT = tHit;
@@ -115,7 +115,7 @@ HitInfo raycastVoxel(vec3 rayOrigin, vec3 rayDir) {
                 }
             }
 
-            if (hitSubBox) {
+            if (hitSubBox) { // глинистая глина 2
                 res.hit = true;
                 res.mapPos = mapPos;
                 res.voxel = v;
