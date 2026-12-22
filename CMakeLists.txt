@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.28)
-project(Logica LANGUAGES C CXX) # Добавили C, так как исходник GLAD написан на C
+project(Logica LANGUAGES C CXX) # Надо си (для Глад)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 set(FETCHCONTENT_QUIET OFF)
