@@ -35,6 +35,17 @@ FetchContent_MakeAvailable(glad)
 # 3. Сборка
 add_executable(Logica
     src/main.cpp
+    src/App/Application.cpp
+    src/Blocks/BasicBlocks.cpp
+    src/Blocks/LogicBlocks.cpp
+    src/Blocks/BlockRegistry.cpp
+    #src/Core/Architecture/VoxelGrid.cpp
+    #src/Core/Architecture/LightManager.cpp
+    #src/Core/Architecture/Raycast.cpp
+    #src/Render/Camera.cpp
+    #src/Render/ShaderLoader.cpp
+    src/Render/RaymarchRenderer.cpp
+    #src/Render/HUDRenderer.cpp
 )
 
 target_include_directories(Logica PRIVATE

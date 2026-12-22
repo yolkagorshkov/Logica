@@ -54,11 +54,11 @@ struct Vec3iHash { // хитрый ксор хэш | нужно дополнит
     }
 };
 
-uint32_t dot(const vec3i& v1, const vec3i& v2) {
+inline uint32_t dot(const vec3i& v1, const vec3i& v2) {
     return v1.x * v2.x + v1.y * v2.y + v1.z * v2.z;
 }
 
-vec3i cross(const vec3i& v1, const vec3i& v2) {
+inline vec3i cross(const vec3i& v1, const vec3i& v2) {
     return vec3i(v1.y * v2.z - v1.z * v2.y,
                  v1.z * v2.x - v1.x * v2.z,
                  v1.x * v2.y - v1.y * v2.x);
@@ -124,7 +124,7 @@ inline vec3f vec3f::normalize() const {
     return {x * invLen, y * invLen, z * invLen};
 }
 
-vec3f cross(const vec3f& v1, const vec3f& v2) {
+inline vec3f cross(const vec3f& v1, const vec3f& v2) {
     return vec3f(v1.y * v2.z - v1.z * v2.y,
                  v1.z * v2.x - v1.x * v2.z,
                  v1.x * v2.y - v1.y * v2.x);
