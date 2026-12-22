@@ -1,6 +1,7 @@
 #include "App/Application.hpp"
 
 #include <optional>
+
 #include "Core/Architecture/MathTypes.hpp"
 #include "Core/Architecture/Raycast.hpp"
 #include "Core/Architecture/Voxel.hpp"
